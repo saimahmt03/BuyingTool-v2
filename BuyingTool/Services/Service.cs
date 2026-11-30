@@ -40,16 +40,6 @@ namespace BuyingTool.Services
             return null;
         }
 
-        private string GetCurrentUserPass()
-        {
-            if (System.Web.HttpContext.Current != null &&
-                System.Web.HttpContext.Current.Session["idnumber"] != null)
-            {
-                return System.Web.HttpContext.Current.Session["password"].ToString();
-            }
-            return null;
-        }
-
         public string GetUsername(string userid)
         {
             // Make the cache key unique to the specific user
@@ -75,6 +65,8 @@ namespace BuyingTool.Services
         }
 
         #endregion
+        
+        
         #region authorizations
         public DataTable GetAuthorizedBrands(string userid)
         {
@@ -129,44 +121,8 @@ namespace BuyingTool.Services
 
         #endregion
 
+
         #region Cache Filters
-
-        // Distribution Summary, Per Site, Export Filter Region
-        public Task<DataTable> GetFinalDataSetFilterCache()
-        {
-            var userId = GetCurrentUserId();
-
-            string cacheKey = $"FinalDataSetFilter_{userId}";
-
-            DataTable dataSet = HttpRuntime.Cache[cacheKey] as DataTable;
-
-            if (dataSet == null)
-            {
-                dataSet = _dBContext.GetFinalDataSetFilter(userId).GetAwaiter().GetResult();
-
-                HttpRuntime.Cache.Insert(
-                    cacheKey,
-                    dataSet,
-                    null,
-                    System.Web.Caching.Cache.NoAbsoluteExpiration,
-                    TimeSpan.FromMinutes(30)
-                );
-            }
-
-            return Task.FromResult(dataSet);
-        }
-
-        // Clear cache Distribution Summary, Per Site, Export Filter Region
-        public void ClearFinalDataSetFilterCache(string userId)
-        {
-            string cacheKey = $"FinalDataSetFilter_{userId}";
-
-            if (HttpRuntime.Cache[cacheKey] != null)
-            {
-                HttpRuntime.Cache.Remove(cacheKey);
-            }
-        }
-
 
         // Attribute Filter Region
         public Task<DataTable> GetFiltersAttributeCache(string userid)
@@ -314,6 +270,19 @@ namespace BuyingTool.Services
                 HttpRuntime.Cache.Remove(cacheKey);
             }
         }
+
+
+        // Store Grade and Size Filter
+        public Task<DataTable> GetFinalDataSetFilter()
+        {
+            string userid = GetCurrentUserId();
+
+            var dataSet = _dBContext.GetFinalDataSetFilter(userid).GetAwaiter().GetResult();
+
+            return Task.FromResult(dataSet);
+        }
+
+
         public DataTable GetSavedSessionFilters(string userid)
         {
             // Make the cache key unique to the specific user
@@ -346,6 +315,7 @@ namespace BuyingTool.Services
 
             return;
         }
+        
         #endregion
         
 
