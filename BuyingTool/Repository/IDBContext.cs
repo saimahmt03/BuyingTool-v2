@@ -15,7 +15,7 @@ namespace BuyingTool.Repository
 {
     public interface IDBContext
     {
-        Task<(string response, string dbResponse)> AccountVerification(string idnumber, string pass);
+        Task<DataTable> AccountVerification(string idnumber, string pass);
         Task<(string response, string dbResponse)> ResetPassword(string idnumber, string currentpw, string newpw);
 
         DataTable GetAuthorizedBrands(string idnumber);

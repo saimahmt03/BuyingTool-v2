@@ -29,10 +29,10 @@ namespace BuyingTool.Repository
 
         #region ACCOUNT VERIFICATION
 
-        public Task<(string response, string dbResponse)> AccountVerification(string idnumber, string pass)
+        public Task<DataTable> AccountVerification(string idnumber, string pass)
         {
+            var dataTable = new DataTable();
             string logMessage = string.Empty;
-            var response = string.Empty;
 
             try
             {
@@ -65,13 +65,18 @@ namespace BuyingTool.Repository
                         command.Parameters.Add(DatabaseParameterHelper.CreateParameter("@USERID", idnumber, DbType.String, factory));
                         command.Parameters.Add(DatabaseParameterHelper.CreateParameter("@PASSWORD", pass, DbType.String, factory));
 
-                        // Execute the command and capture the single string response
-                        object result = command.ExecuteScalar();
-
-                        if (result != null && result != DBNull.Value)
+                        using (DbDataReader reader = command.ExecuteReader())
                         {
-                            response = result.ToString();
+                            dataTable.Load(reader);
                         }
+
+                        // Execute the command and capture the single string response
+                        //object result = command.ExecuteScalar();
+
+                        //if (result != null && result != DBNull.Value)
+                        //{
+                        //    response = result.ToString();
+                        //}
                     }
                 }
             }
@@ -118,6 +123,11 @@ namespace BuyingTool.Repository
                 BaseModel.StoreProcedure = AccountVerification.StoreProcedure;
                 BaseModel.ActivityStatus = ActivityStatus;
                 BaseModel.User = idnumber;
+                //BaseModel.BatchNo = AccountVerification.BatchNo;
+                //BaseModel.TotalData = AccountVerification.TotalData;
+                //BaseModel.NumberOfBatch = AccountVerification.NumberOfBatch;
+                //BaseModel.TotalProcessedData = AccountVerification.TotalProcessedData;
+                //BaseModel.BasePerBatch = AccountVerification.BasePerBatch;
 
                 try
                 {
@@ -156,6 +166,11 @@ namespace BuyingTool.Repository
                             logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@ActivityStatus", BaseModel.ActivityStatus, DbType.String, logFactory));
                             logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@SystemResponse", BaseModel.SystemResponse, DbType.String, logFactory));
                             logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@User", BaseModel.User, DbType.String, logFactory));
+                            //logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@BatchNo", BaseModel.BatchNo, DbType.String, logFactory));
+                            //logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@TotalData", BaseModel.TotalData, DbType.Int32, logFactory));
+                            //logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@NumberOfBatch", BaseModel.NumberOfBatch, DbType.Int32, logFactory));
+                            //logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@TotalProcessedData", BaseModel.TotalProcessedData, DbType.Int32, logFactory));
+                            //logCommand.Parameters.Add(DatabaseParameterHelper.CreateParameter("@BasePerBatch", BaseModel.BasePerBatch, DbType.Int32, logFactory));
 
                             logCommand.ExecuteNonQuery();
                         }
@@ -169,7 +184,7 @@ namespace BuyingTool.Repository
                 }
             }
 
-            return Task.FromResult((response, logMessage));
+            return Task.FromResult(dataTable);
         }
         public Task<(string response, string dbResponse)> ResetPassword(string idnumber, string currentpw, string newpw)
         {
