@@ -34,11 +34,9 @@
     // Handle Login postback if not logged in
     if (!isLoggedIn && IsPost)
     {
-        string action = Request.Form["actionButton"];
+        string action = Request["actionButton"];
         string idnumber = Request.Form["idnumber"];
         string pass = Request.Form["password"];
-
-        //System.Diagnostics.Debug.WriteLine("DEBUG ID NUMBER RECEIVED: " + idnumber);
 
         UserRequired useraccount = new UserRequired
         {
@@ -48,29 +46,21 @@
 
         if (action == "Login")
         {
-            string user = userAccountService.ValidateUser(useraccount);
+            var (response, username) = userAccountService.ValidateUser(useraccount).GetAwaiter().GetResult();
 
-            if (!string.IsNullOrEmpty(user))
+            if (response != "Proceed")
             {
-
-                if (user == "User does not exist, please try again.")
-                {
-                    errorMessage = user;
-                }
-                else
-                {
-                    // Save session and reload Index to transition to Main.cshtml
-                    Session["idnumber"] = idnumber;
-                    Response.Redirect("~/Index.cshtml");
-                    return;
-                }
+                errorMessage = response;
             }
             else
             {
-                errorMessage = "Invalid ID Number or Password.";
+                // Save session and reload Index to transition to Main.cshtml
+                Session["idnumber"] = idnumber;
+                Session["username"] = username;
+                Response.Redirect("~/Index.cshtml");
+                return;
             }
         }
-
     }
 
     bool isCalculated = Session["IsCalculated"] != null && (bool)Session["IsCalculated"];

@@ -31,25 +31,30 @@ namespace BuyingTool.Services
             return response;
         }
 
-        public string ValidateUser(UserRequired user)
+        public Task<(string response, string username)> ValidateUser(UserRequired user)
         {
             string response = ValidateUserAccount(user);
 
-            if (response == "Proceed")
+            if (response != "Proceed")
             {
-                bool validated = _service.AccountVerification(user.Id_Number, user.Password);
+                return Task.FromResult((response, string.Empty));
+            }
+            else
+            {
+                var (validated, username) = _service.AccountVerification(user.Id_Number, user.Password).GetAwaiter().GetResult();
 
                 if (validated)
                 {
-                    return user.Id_Number;
+                    return Task.FromResult((response, username));
                 }
                 else
                 {
-                    return "User does not exist, please try again.";
+                    response = "Invalid credentials. Please check your account details and try again.";
+
+                    return Task.FromResult((response, string.Empty));
                 }
             }
-
-            return response;
+        
         }
     }
 }

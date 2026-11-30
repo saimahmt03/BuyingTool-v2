@@ -8,9 +8,9 @@ namespace BuyingTool.Shared
     public class StoredProcedures
     {
         #region ACCOUNT
-        
+
         // Account Virefication
-        public const string AccoutVerification = "[dbo].[usp_Login]";
+        public const string AccoutVerification = "[dbo].[usp_Login_User]";
 
         //password reset
         public const string ChangePassword = "[dbo].[usp_ChangePassword]";
