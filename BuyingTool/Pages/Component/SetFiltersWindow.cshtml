@@ -11,6 +11,10 @@
     var transposedRows = new List<string[]>();
     string errorMessage = string.Empty;
 
+    decimal frate = 1.0m;
+    decimal fplc = 12;
+    decimal fwos = 3;
+
     // Modal state variables
     bool showModal = false;
     string modalTitle = string.Empty;
@@ -249,6 +253,10 @@
                 savedSessionFilters.OrigSrp = selectedOrigSrp;
                 service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
                 Response.Redirect("~/?tab=2.%20Review%20Summary");
+
+                Session["FactorRate"] = factorRateDeci;
+                Session["PLC"] = plcDeci;
+                Session["WOS"] = wosDeci;
             }
         }
         else if (action == "Display")
@@ -373,6 +381,10 @@
                 savedSessionFilters.OrigSrp = selectedOrigSrp;
                 service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
                 Session["DisplayDone"] = "True";
+
+                Session["FactorRate"] = factorRateDeci;
+                Session["PLC"] = plcDeci;
+                Session["WOS"] = wosDeci;
             }
         }
         else
@@ -453,13 +465,15 @@
             savedSessionFilters.OrigSrp = "";
             service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
 
+            Session.Remove("FactorRate");
+            Session.Remove("PLC");
+            Session.Remove("WOS");
         }
     }
 
-    // NEW: Restore the last displayed table if this request didn't build a new one
     if (transposedHeaders.Count == 0 && Session["OptionGalHeaders"] != null &&
         Session["Brand"] != null && Session["Division"] != null && Session["Department"] != null
-        && Session["PeriodPlan"] != null && Session["Collection"] != null
+        && Session["PeriodPlan"] != null && Session["Collection"] != null && Session["FactorRate"] != null
         )
     {
         transposedHeaders = Session["OptionGalHeaders"] as List<string> ?? new List<string>();
@@ -470,7 +484,10 @@
         category = Session["Category"] as string;
         department = Session["Department"] as string;
         selectedPeriodPlans = Session["PeriodPlan"] as string;
-        //selectedCollection = Session["Collection"] as List<string> ?? new List<string>();
+
+        frate = Convert.ToDecimal(Session["FactorRate"]);
+        fplc = Convert.ToDecimal(Session["PLC"]);
+        fwos = Convert.ToDecimal(Session["WOS"]);
     }
 
 
@@ -572,19 +589,19 @@
                                             <header class="page-header" role="banner">
                                                 <h1 class="page-header__title"><i class="bi bi-graph-up"></i>Factor Rate</h1>
                                             </header>
-                                            @RenderPage("~/Pages/Common/TextField.cshtml", "factorRate", "Factor Rate", "1.0", "decimal")
+                                            @RenderPage("~/Pages/Common/TextField.cshtml", "factorRate", "Factor Rate", frate.ToString(System.Globalization.CultureInfo.InvariantCulture), "decimal")
                                         </div>
                                         <div class="filter-group">
                                             <header class="page-header" role="banner">
                                                 <h1 class="page-header__title"><i class="bi bi-layers"></i>PLC</h1>
                                             </header>
-                                            @RenderPage("~/Pages/Common/TextField.cshtml", "plc", "PLC", "12", "numeric")
+                                            @RenderPage("~/Pages/Common/TextField.cshtml", "plc", "PLC", fplc.ToString(System.Globalization.CultureInfo.InvariantCulture), "decimal")
                                         </div>
                                         <div class="filter-group">
                                             <header class="page-header" role="banner">
                                                 <h1 class="page-header__title"><i class="bi bi-clipboard"></i>Week of Stock</h1>
                                             </header>
-                                            @RenderPage("~/Pages/Common/TextField.cshtml", "wos", "WOS", "3", "numeric")
+                                            @RenderPage("~/Pages/Common/TextField.cshtml", "wos", "WOS", fwos.ToString(System.Globalization.CultureInfo.InvariantCulture), "decimal")
                                         </div>
                                         <div class="filter-group">
                                             <header class="page-header" role="banner">
