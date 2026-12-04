@@ -251,12 +251,15 @@
                 savedSessionFilters.SubCategory = selectedSubCategory;
                 savedSessionFilters.SizeGroup = selectedSizeGroup;
                 savedSessionFilters.OrigSrp = selectedOrigSrp;
+                savedSessionFilters.WOS = wos;
+                savedSessionFilters.PLC = plc;
+                savedSessionFilters.FactorRate = factorRate;
                 service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
                 Response.Redirect("~/?tab=2.%20Review%20Summary");
 
-                Session["FactorRate"] = factorRateDeci;
-                Session["PLC"] = plcDeci;
-                Session["WOS"] = wosDeci;
+                Session["FactorRate"] = factorRate;
+                Session["PLC"] = plc;
+                Session["WOS"] = wos;
             }
         }
         else if (action == "Display")
@@ -379,6 +382,9 @@
                 savedSessionFilters.SubCategory = selectedSubCategory;
                 savedSessionFilters.SizeGroup = selectedSizeGroup;
                 savedSessionFilters.OrigSrp = selectedOrigSrp;
+                savedSessionFilters.WOS = wos;
+                savedSessionFilters.PLC = plc;
+                savedSessionFilters.FactorRate = factorRate;
                 service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
                 Session["DisplayDone"] = "True";
 
@@ -463,6 +469,9 @@
             savedSessionFilters.SubCategory = "";
             savedSessionFilters.SizeGroup = "";
             savedSessionFilters.OrigSrp = "";
+            savedSessionFilters.WOS = "";
+            savedSessionFilters.PLC = "";
+            savedSessionFilters.FactorRate = "";
             service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
 
             Session.Remove("FactorRate");
@@ -557,7 +566,7 @@
                                             @RenderPage("~/Pages/Common/Dropdown.cshtml", "category", "Category", new List<string>(), category, "", "100%", "changeFilter(dd_category)")
 
                                             <!-- Passes selectedPeriodPlans back so selection persists -->
-                                            @RenderPage("~/Pages/Common/Dropdown.cshtml", "periodplans", "Period Plan", new List<string>(), selectedPeriodPlans, "", "100%", "changeFilter(dd_periodplans)")
+                                            @RenderPage("~/Pages/Common/DropdownMultipleSelect.cshtml", "periodplans", "Period Plan", new List<string>(), selectedPeriodPlans, "", "100%", "changeFilter(dd_periodplans)")
 
                                             @RenderPage("~/Pages/Common/DropdownMultipleSelect.cshtml", "collection", "Collection", new List<string>(), selectedCollection, "", "100%", "changeFilter(dd_collection)")
 

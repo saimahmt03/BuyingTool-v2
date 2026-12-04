@@ -19,7 +19,7 @@
     --sb-text-hover: #ffffff;
     --sb-active-purple: #7160ad;
     --sb-collapsed-w: 60px;
-    --sb-expanded-w: 240px;
+    --sb-expanded-w: 200px;
     --panel-bg: white;
     --panel-border: #888;
     --text-dark: #222;
@@ -46,7 +46,6 @@ html {
 body {
     margin: 0;
     padding: 0;
-    padding-left:60px !important;
     background-color: var(--bg-main);
     font-family: 'Roboto';
     font-size: 11px;
@@ -130,15 +129,17 @@ body {
     width: 100%;
     max-width: 1920px;
     margin: 0 auto;
-    padding: 0;
-    padding-top:60px;
+    padding-left:75px;
+    padding-top:75px;
+    padding-right:15px;
+    padding-bottom:15px;
     flex: 1;
     display: flex;
     flex-direction: column;
     transition: all 0.3s ease;
 }
 .content-pinned {
-    padding-left: calc( var(--sb-expanded-w) - var(--sb-collapsed-w) );
+    padding-left: calc( var(--sb-expanded-w) + 15px ) !important;
 }
 
 /* Individual tab pane container styling */
@@ -149,13 +150,6 @@ body {
     flex-direction: column;
 }
 
-/* Responsive adjustments for smaller screens or tablets */
-@media (max-width: 768px) {
-    .content-wrapper {
-        padding: 5px;
-        padding-top: 60px;
-    }
-}
 
 /* =================================================================
    Password Component Styles (Extends Textfield)

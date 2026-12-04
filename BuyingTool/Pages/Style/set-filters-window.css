@@ -25,10 +25,6 @@ header {
     overflow: visible;
 }
 
-/* Main content wrapper with flexible spacing */
-.main-content-wrapper {
-    padding: 15px;
-}
 
 /* Side-by-side Dashboard Container */
 .dashboard-container {
@@ -42,10 +38,11 @@ header {
 /* Left Sidebar Filter Panel - Expanded width to match your purple box outline (fitting 2 columns side-by-side) */
 .filter-panel {
     flex: 1;
-    width: 700px;
+    max-width:350px;
     background-color: var(--panel-bg);
     border: 2px solid var(--panel-border);
     padding: 8px;
+    margin:4px;
     border-radius:15px;
 }
 
@@ -59,6 +56,7 @@ header {
     border: 2px solid var(--panel-border);
     padding: 8px;
     border-radius: 15px;
+    margin:4px;
 }
 .overflow-handler{
     width:100%;
@@ -73,7 +71,7 @@ header {
 
 /* Reusable Filter Group Spacing */
 .filter-group {
-    margin: 10px 4px 10px 4px;
+    margin: 4px;
     border-radius: 15px;
     border: 2px solid var(--multiselect-border);
     padding: 12px;
@@ -194,10 +192,11 @@ header {
     /* If screen size narrows down, stack the two filter sub-columns vertically */
     .filter-panel .two-col {
         flex-direction: column;
+        max-width: 100%;
     }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
     .dashboard-container {
         flex-direction: column;
     }
@@ -205,6 +204,7 @@ header {
     .filter-panel {
         flex: 1;
         width: 100%;
+        max-width: 100%;
     }
 
     .gallery-panel {

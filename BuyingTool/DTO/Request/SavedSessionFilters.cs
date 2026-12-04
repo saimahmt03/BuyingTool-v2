@@ -40,5 +40,8 @@ namespace BuyingTool.DTO.Request
         public string SubCategory { get; set; } = "";
         public string SizeGroup { get; set; } = "";
         public string OrigSrp { get; set; } = "";
+        public string WOS { get; set; } = "";
+        public string PLC { get; set; } = "";
+        public string FactorRate { get; set; } = "";
     }
 }

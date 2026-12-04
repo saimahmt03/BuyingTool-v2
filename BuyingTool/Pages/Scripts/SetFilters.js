@@ -318,6 +318,7 @@ $(document).ready(function () {
         getSessionAttributesSavedData();
         getSessionStyleSavedData();
         getSessionOrganizationSavedData();
+        getSessionDecimalsSavedData();
 
         //initial filtering based on what the user has access to
         initialFilter();
@@ -712,32 +713,17 @@ function setRequiredFilterTable(excludestring = '') {
     if (excludestring != 'dd_brand') {
         processBrand(brand, brandset);
     }
-    else {
-        onlyAddBrand(brand, brandset);
-    }
     if (excludestring != 'dd_division') {
         processDivision(division, divisionset);
-    }
-    else {
-        onlyAddDivision(division, divisionset);
     }
     if (excludestring != 'dd_department') {
         processDepartment(department, departmentset);
     }
-    else {
-        onlyAddDepartment(department, departmentset);
-    }
     if (excludestring != 'dd_category') {
         processSelect(category, categoryset);
     }
-    else {
-        onlyAddSelect(category, categoryset);
-    }
     if (excludestring != 'dd_collection') {
         processCollection(collection, collectionset);
-    }
-    else {
-        onlyAddCollection(collection, collectionset);
     }
 };
 
@@ -965,14 +951,8 @@ function setStylesFilterTable(excludestring) {
     if (excludestring != 'dd_style') {
         processStyle(style, styleset);
     }
-    else {
-        onlyAddStyle(style, styleset);
-    }
     if (excludestring != 'dd_stylecode') {
         processStyleCode(stylecode, stylecodeset);
-    }
-    else {
-        onlyAddStyleCode(stylecode, stylecodeset);
     }
 };
 
@@ -1113,80 +1093,41 @@ function setAttributesFilterTable(element = '') {
     if (element != 'dd_color') {
         processMultiSelect(color, colorset);
     }
-    else {
-        onlyAddMultiSelect(color, colorset);
-    }
     if (element != 'dd_silhouette') {
         processMultiSelect(silhouette, silhouetteset);
-    }
-    else {
-        onlyAddMultiSelect(silhouette, silhouetteset);
     }
     if (element != 'dd_collectionattri') {
         processMultiSelect(collectionattri, collectionattriset);
     }
-    else {
-        onlyAddMultiSelect(collectionattri, collectionattriset);
-    }
     if (element != 'dd_fitcut') {
         processMultiSelect(fitcut, fitcutset);
-    }
-    else {
-        onlyAddMultiSelect(fitcut, fitcutset);
     }
     if (element != 'dd_materialcomposition') {
         processMultiSelect(materialcomposition, materialcompositionset);
     }
-    else {
-        onlyAddMultiSelect(materialcomposition, materialcompositionset);
-    }
     if (element != 'dd_materialconstruction') {
         processMultiSelect(materialconstruction, materialconstructionset);
-    }
-    else {
-        onlyAddMultiSelect(materialconstruction, materialconstructionset);
     }
     if (element != 'dd_printtexture') {
         processMultiSelect(printtexture, printtextureset);
     }
-    else {
-        onlyAddMultiSelect(printtexture, printtextureset);
-    }
     if (element != 'dd_productline') {
         processMultiSelect(productline, productlineset);
-    }
-    else {
-        onlyAddMultiSelect(productline, productlineset);
     }
     if (element != 'dd_sleevetype') {
         processMultiSelect(sleevetype, sleevetypeset);
     }
-    else {
-        onlyAddMultiSelect(sleevetype, sleevetypeset);
-    }
     if (element != 'dd_stylecollection') {
         processMultiSelect(stylecollection, stylecollectionset);
-    }
-    else {
-        onlyAddMultiSelect(stylecollection, stylecollectionset);
     }
     if (element != 'dd_subcategory') {
         processMultiSelect(subcategory, subcategoryset);
     }
-    else {
-        onlyAddMultiSelect(subcategory, subcategoryset);
-    }
     if (element != 'dd_sizegroup') {
         processMultiSelect(sizegroup, sizegroupset);
     }
-    else {
-        onlyAddMultiSelect(sizegroup, sizegroupset);
-    }
     if (element != 'dd_origsrp') {
         processOrigSrp(origsrp, origsrpset);
-    }
-    else {
-        onlyAddOrigSrp(origsrp, origsrpset);
     }
 };
 
@@ -1306,20 +1247,11 @@ function setOrganizationFilterTable(element = '') {
     if (element != 'dd_siteCode') {
         processMultiSelect(siteCode, siteCodeset);
     }
-    else {
-        onlyAddMultiSelect(siteCode, siteCodeset);
-    }
     if (element != 'dd_siteName') {
         processMultiSelect(siteName, siteNameset);
     }
-    else {
-        onlyAddMultiSelect(siteName, siteNameset);
-    }
     if (element != 'dd_storeGrade') {
         processStoreGrade(storeGrade, storeGradeset);
-    }
-    else {
-        onlyAddStoreGrade(storeGrade, storeGradeset);
     }
 
 };
@@ -1342,23 +1274,6 @@ function processSelect(element, set) {
     }
     element.value = selection;
 };
-function onlyAddSelect(element, set) {
-    var selection = element.value;
-    while (element.length > 0) {
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort());
-    element.options[0] = new Option('-- Select --', '');
-    let counter = 1;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            counter++;
-        }
-    }
-    element.value = selection;
-};
 function processMultiSelect(element, set) {
     set = new Set([...set].sort());
     var SelectedList = new Set();
@@ -1368,28 +1283,6 @@ function processMultiSelect(element, set) {
         }
         element.remove(0);
     }
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddMultiSelect(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort());
     let counter = 0;
     for (let value of set) {
         if (value != null && value != 'null' && value != '') {
@@ -1543,8 +1436,7 @@ function processPeriodPlan(element, set) {
         }
         element.remove(0);
     }
-    element.options[0] = new Option('-- Select --', '');
-    let counter = 1;
+    let counter = 0;
     for (let value of set) {
         if (value != null && value != 'null' && value != '') {
             element.options[counter] = new Option(value, value);
@@ -1554,6 +1446,7 @@ function processPeriodPlan(element, set) {
             counter++;
         }
     }
+    element = new MultiSelect(element);
 };
 function processStyle(element, set) {
     set = new Set([...set].sort(function (a, b) {
@@ -1650,257 +1543,6 @@ function processOrigSrp(element, set) {
     }
     element = new MultiSelect(element);
 };
-function onlyAddOrigSrp(element, set) {
-    set.delete('null');
-    set.delete(null);
-    set = Array.from(set);
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        element.remove(0);
-    }
-    set = set.sort(function (a, b) {
-        return parseInt(a) - parseInt(b);
-    });
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddBrand(element, set) {
-    var selection = element.value;
-    while (element.length > 0) {
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return brandSortReference.get(a) - brandSortReference.get(b);
-    }));
-    element.options[0] = new Option('-- Select --', '');
-    let counter = 1;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            counter++;
-        }
-    }
-    element.value = selection;
-};
-function onlyAddDivision(element, set) {
-    var selection = element.value;
-    while (element.length > 0) {
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return divisionSortReference.get(a) - divisionSortReference.get(b);
-    }));
-    element.options[0] = new Option('-- Select --', '');
-    let counter = 1;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            counter++;
-        }
-    }
-    element.value = selection;
-};
-function onlyAddDepartment(element, set) {
-    var selection = element.value;
-    while (element.length > 0) {
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return departmentSortReference.get(a) - departmentSortReference.get(b);
-    }));
-    element.options[0] = new Option('-- Select --', '');
-    let counter = 1;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            counter++;
-        }
-    }
-    element.value = selection;
-};
-function onlyAddCollection(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return collectionSortReference.get(a) - collectionSortReference.get(b);
-    }));
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddArea(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return areaSortReference.get(a) - areaSortReference.get(b);
-    }));
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddChannel(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return channelSortReference.get(a) - channelSortReference.get(b);
-    }));
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddPeriodPlan(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return periodPlanSortReference.get(a) - periodPlanSortReference.get(b);
-    }));
-    element.options[0] = new Option('-- Select --', '');
-    let counter = 1;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-};
-function onlyAddStyle(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return styleSortReference.get(a) - styleSortReference.get(b);
-    }));
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddStyleCode(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return styleCodeSortReference.get(a) - styleCodeSortReference.get(b);
-    }));
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
-function onlyAddTerritory(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort(function (a, b) {
-        return territorySortReference.get(a) - territorySortReference.get(b);
-    }));
-    let counter = 0;
-    for (let value of set) {
-        if (value != null && value != 'null' && value != '') {
-            element.options[counter] = new Option(value, value);
-            if (SelectedList.has(value.toString())) {
-                element.options[counter].selected = true;
-            }
-            counter++;
-        }
-    }
-    element = new MultiSelect(element);
-};
 function processStoreGrade(element, set) {
     var SelectedList = new Set();
     while (element.length > 0) {
@@ -1942,47 +1584,6 @@ function processStoreGrade(element, set) {
     }
     element = new MultiSelect(element);
 };
-function onlyAddStoreGrade(element, set) {
-    var SelectedList = new Set();
-    while (element.length > 0) {
-        if (element.options[0].selected) {
-            SelectedList.add(element.options[0].value)
-        }
-        set.add(element.options[0].value);
-        element.remove(0);
-    }
-    set = new Set([...set].sort());
-    if (set.has('Online')) {
-        set.delete('Online');
-        element.options[0] = new Option('Online', 'Online');
-        if (SelectedList.has('Online')) {
-            element.options[0].selected = true;
-        }
-        let counter = 1;
-        for (let value of set) {
-            if (value != null && value != 'null' && value != '') {
-                element.options[counter] = new Option(value, value);
-                if (SelectedList.has(value.toString())) {
-                    element.options[counter].selected = true;
-                }
-                counter++;
-            }
-        }
-    }
-    else {
-        let counter = 0;
-        for (let value of set) {
-            if (value != null && value != 'null' && value != '') {
-                element.options[counter] = new Option(value, value);
-                if (SelectedList.has(value.toString())) {
-                    element.options[counter].selected = true;
-                }
-                counter++;
-            }
-        }
-    }
-    element = new MultiSelect(element);
-};
 
 //#endregion
 
@@ -1993,17 +1594,17 @@ function getSessionRequiredSavedData() {
     let sessionCategory = document.getElementById('sessionCategory');
     let sessionDepartment = document.getElementById('sessionDepartment');
     let sessionCollection = document.getElementById('sessionCollection').innerHTML.split(',').sort();
-    let sessionPeriodPlan = document.getElementById('sessionPeriodPlan');
+    let sessionPeriodPlan = document.getElementById('sessionPeriodPlan').innerHTML.split(',').sort();
 
-    var brand = document.getElementById('dd_brand');
-    var division = document.getElementById('dd_division');
-    var department = document.getElementById('dd_department');
-    var category = document.getElementById('dd_category');
-    var collection = document.getElementById('dd_collection');
+    let brand = document.getElementById('dd_brand');
+    let division = document.getElementById('dd_division');
+    let department = document.getElementById('dd_department');
+    let category = document.getElementById('dd_category');
+    let collection = document.getElementById('dd_collection');
     let periodplan = document.getElementById('dd_periodplans');
 
     populateSelect(sessionBrand.innerHTML, brand);
-    populateSelect(sessionPeriodPlan.innerHTML, periodplan);
+    populateMultiSelect(sessionPeriodPlan, periodplan);
     populateSelect(sessionDivision.innerHTML, division);
     populateSelect(sessionCategory.innerHTML, category);
     populateSelect(sessionDepartment.innerHTML, department);
@@ -2014,8 +1615,8 @@ function getSessionStyleSavedData() {
 
     let sessionStyle = document.getElementById('sessionStyle').innerHTML.split(',').sort();
     let sessionStyleCode = document.getElementById('sessionStyleCode').innerHTML.split(',').sort();
-    var stylecode = document.getElementById('dd_stylecode');
-    var style = document.getElementById('dd_style');
+    let stylecode = document.getElementById('dd_stylecode');
+    let style = document.getElementById('dd_style');
     populateMultiSelect(sessionStyle, style);
     populateMultiSelect(sessionStyleCode, stylecode);
 }
@@ -2095,6 +1696,26 @@ function getSessionAttributesSavedData() {
     populateMultiSelect(sessionSizeGroup, sizegroup);
     populateMultiSelect(sessionOrigSrp, origsrp);
 }
+function getSessionDecimalsSavedData() {
+
+    let sessionWos = document.getElementById('sessionWos').innerHTML;
+    let sessionFactorRate = document.getElementById('sessionFactorRate').innerHTML;
+    let sessionPlc = document.getElementById('sessionPlc').innerHTML;
+    let factorRate = document.getElementById('tf_factorRate');
+    let wos = document.getElementById('tf_wos');
+    let plc = document.getElementById('tf_plc');
+
+    if (sessionFactorRate != null && sessionFactorRate != '') {
+        factorRate.value = sessionFactorRate;
+    }
+    if (sessionWos != null && sessionWos != '') {
+        wos.value = sessionWos;
+    }
+    if (sessionPlc != null && sessionPlc != '') {
+        plc.value = sessionPlc;
+    }
+}
+
 function populateSelect(value, element) {
     if (value != '') {
         element.options.add(new Option(value, value));

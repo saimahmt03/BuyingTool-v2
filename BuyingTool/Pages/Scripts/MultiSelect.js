@@ -135,29 +135,39 @@ class MultiSelect {
                 if (e.stopPropagation(), this.element.classList.contains("disabled")) return;
                 let isSelected = selectAllButton.classList.contains("multi-select-selected"),
                     hitMax = !1;
+
+                //currently sets all as selected/deselected except the last option
+                const selectAllBtn = this.element.querySelector(".multi-select-all");
+                if (selectAllBtn.classList.contains("multi-select-selected")) {
+                    for (var i = 0; i < this.selectElement.options.length - 1; i++) {
+                        this.selectElement.options[i].selected = false;
+                    }
+                    if (this.selectElement.options[this.selectElement.options.length - 1].selected == false) {
+                        //set it to true because we will trigger a click on it later to make it false like everything else
+                        this.selectElement.options[this.selectElement.options.length - 1].selected = true;
+                    }
+                }
+                else {
+                    for (var i = 0; i < this.selectElement.options.length - 1; i++) {
+                        this.selectElement.options[i].selected = true;
+                    }
+                    if (this.selectElement.options[this.selectElement.options.length - 1].selected == true) {
+                        //set it to false because we will trigger a click on it later to make it true like everything else
+                        this.selectElement.options[this.selectElement.options.length - 1].selected =false;
+                    }
+                }
                 this._isBatching = !0, this.element.querySelectorAll(".multi-select-option").forEach(option => {
                     if ("none" !== option.style.display) {
                         let dataItem = this.data.find(d => String(d.value) === String(option.dataset.value));
                         if (dataItem && !dataItem.disabled && (!isSelected && !dataItem.selected || isSelected && dataItem.selected)) {
-                            if (this.options.max && this.selectedValues.length >= this.options.max && !isSelected) return void (hitMax = !0);
-
-                            //option.click()
+                            if (this.options.max && this.selectedValues.length == this.options.max && !isSelected) return void (hitMax = !0);
+                            //click the last option to trigger onclick effects
+                            option.click()
                         }
                     }
                 }), this._isBatching = !1, this._updateSelected(), this._syncOriginalSelect(), this.options.closeListOnItemSelect && (this.options.search && (this.element.querySelector(".multi-select-search").value = "", this.element.querySelectorAll(".multi-select-option, .multi-select-group").forEach(opt => opt.style.display = "flex")), toggleDropdown(!0)), hitMax && this.options.onMaxReached(this.options.max);
 
-                const selectAllBtn = this.element.querySelector(".multi-select-all");
-                if (selectAllBtn.classList.contains("multi-select-selected")) {
-                    for (var i = 0; i < this.selectElement.options.length; i++) {
-                        this.selectElement.options[i].selected = false;
-                    }
-                }
-                else {
-                    for (var i = 0; i < this.selectElement.options.length; i++) {
-                        this.selectElement.options[i].selected = true;
-                    }
-                }
-                this.selectElement = new MultiSelect(this.selectElement);
+                
             }
         }
         this.selectElement.id && (this.labelClickHandler && document.querySelectorAll(`label[for="${CSS.escape(this.selectElement.id)}"]`).forEach(label => {

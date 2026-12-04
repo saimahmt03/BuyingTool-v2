@@ -9,12 +9,13 @@
     position: absolute;
     top: 0px;
     left: var(--sb-collapsed-w);
-    width: calc( 100% - 60px);
-    padding:5px;
-    transition:all 0.3s ease;
+    width: calc( 100% - var(--sb-collapsed-w) );
+    padding: 5px;
+    transition: all 0.3s ease;
 }
-.page-banner-pinned{
-    left:var(--sb-expanded-w);
+.page-banner-pinned {
+    left: var(--sb-expanded-w);
+    width: calc( 100% - var(--sb-expanded-w));
 }
 .page-banner-title {
     padding: 8px;
