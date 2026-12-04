@@ -219,6 +219,10 @@
                 Session["SizeGroup"] = selectedSizeGroup;
                 Session["OrigSrp"] = selectedOrigSrp;
 
+                Session["FactorRate"] = factorRate;
+                Session["PLC"] = plc;
+                Session["WOS"] = wos;
+
                 SavedSessionFilters savedSessionFilters = new SavedSessionFilters();
                 savedSessionFilters.UserID = Session["idnumber"].ToString();
                 savedSessionFilters.DateUpdated = DateTime.Now;
@@ -257,9 +261,6 @@
                 service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
                 Response.Redirect("~/?tab=2.%20Review%20Summary");
 
-                Session["FactorRate"] = factorRate;
-                Session["PLC"] = plc;
-                Session["WOS"] = wos;
             }
         }
         else if (action == "Display")
@@ -348,7 +349,13 @@
                 Session["StyleCollection"] = selectedStyleCollection;
                 Session["SubCategory"] = selectedSubCategory;
                 Session["SizeGroup"] = selectedSizeGroup;
-                Session["OrigSrp"] = selectedOrigSrp;
+                Session["OrigSrp"] = selectedOrigSrp; 
+                
+                Session["DisplayDone"] = "True";
+
+                Session["FactorRate"] = factorRate;
+                Session["PLC"] = plc;
+                Session["WOS"] = wos;
 
                 SavedSessionFilters savedSessionFilters = new SavedSessionFilters();
                 savedSessionFilters.UserID = Session["idnumber"].ToString();
@@ -386,11 +393,7 @@
                 savedSessionFilters.PLC = plc;
                 savedSessionFilters.FactorRate = factorRate;
                 service.SaveSessionFiltersDB(Session["idnumber"].ToString(), savedSessionFilters);
-                Session["DisplayDone"] = "True";
 
-                Session["FactorRate"] = factorRateDeci;
-                Session["PLC"] = plcDeci;
-                Session["WOS"] = wosDeci;
             }
         }
         else
