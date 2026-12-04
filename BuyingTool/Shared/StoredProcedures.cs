@@ -86,7 +86,7 @@ namespace BuyingTool.Shared
         public const string AddToAlloc = "[AFR].[IA].[UPSERT_BuyAlloc]";
 
         // Monitoring of Exported to Alloc
-        public const string GetExportedToAllocToolHistory = "[AFR].[IA].[usp_GeExportedToAllocHistoryByCreatedBy]";
+        public const string GetExportedToAllocToolHistory = "[AFR].[IA].[usp_GetExportedToAllocHistoryByCreatedBy]";
 
         #endregion
 

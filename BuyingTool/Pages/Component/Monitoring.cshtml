@@ -6,6 +6,7 @@
     var tableRows = new List<string[]>();
     var dbResponse = string.Empty;
 
+
     (tableHeaders, tableRows, dbResponse) = service.GetExortedToAllocToolHistory().GetAwaiter().GetResult();
 
     var headerCss = System.IO.File.GetLastWriteTime(Server.MapPath("~/Pages/Style/header2.css")).Ticks.ToString();
@@ -17,7 +18,32 @@
     if (!string.IsNullOrEmpty(dbResponse))
     {
         label = "The System Couldn't Fetch Data from Database";
-    } 
+    }
+
+    if (IsPost && !string.IsNullOrEmpty(Request["actionButton"]))
+    {
+        string action = Request["actionButton"];
+
+
+        if (action == "Apply")
+        {
+          
+        }
+        else if (action == "Go")
+        {
+        }
+        else if (action == "Export")
+        {
+           
+        }
+        else if (action == "Reset")
+        {
+          
+        }
+    }
+
+
+
 }
 <header role="banner">
     @RenderPage("~/Pages/Common/PageBanner.cshtml", label)
@@ -26,10 +52,60 @@
     <link href="~/Pages/Style/header2.css?v=@headerCss" rel="stylesheet" />
     <link href="~/Pages/Style/table2.css?v=@tableCss" rel="stylesheet" />
     <link href="~/Pages/Style/size-curve.css?v=@sizeCurveCss" rel="stylesheet" />
+    <link href="~/Pages/Style/textfield.css" rel="stylesheet" />
 </head>
 <body>
     <main class="main-content-wrapper" role="main">
         <section class="size-curve-container">
+            <form method="post" id="filterForm">
+                <div class="toolbar-row">
+                    <div class="four-col-filter">
+                        <div class="col">
+                            <div class="textfield">
+    <label class="textfield__label" for="search-label">test</label>
+    <input class="textfield__input"
+           type="text" id="search-field"
+           inputmode="text"
+           value=""
+           onchange="test"
+           autocomplete="off" />
+</div>
+                        </div>
+                        <div class="col">
+                            <div class="textfield">
+                                <label class="textfield__label" for="search-label">test2</label>
+                                <input class="textfield__input"
+                                       type="text" id="search-field"
+                                       inputmode="text"
+                                       value=""
+                                       onchange="test"
+                                       autocomplete="off" />
+                            </div>
+                            <!--RenderPage("~/Pages/Common/DropdownMultipleSelect.cshtml", "sizes", "Size", sizeList, selectedSizes, "", "100px")-->
+                        </div>
+                        <div class="col">
+                            <button class="button" type="submit" name="actionButton" value="Apply"><i class="bi bi-arrow-right-short"></i>Apply</button>
+                        </div>
+                        @if (!string.IsNullOrEmpty(dbResponse))
+                        {
+                            <div class="error-message" style="color: #ff4d4d; margin-bottom: 15px; font-weight: 500;">@dbResponse</div>
+                        }
+                    </div>
+                    <div class="export-col" style="display: flex; align-items: center; gap: 8px;">
+
+                        <!-- Text input for the custom filename -->
+                        <input type="text"
+                               name="customFileName"
+                               id="customFileName"
+                               class="textfield"
+                               placeholder="Enter filename..."
+                               value="000000_colorname"
+                               style="width: 200px; display: inline-block;" />
+
+                        <button class="button" type="submit" name="actionButton" value="Export"><i class="bi bi-file-earmark-excel"></i>Download</button>
+                    </div>
+                </div>
+            </form>
             <div class="size-curve-row">
                 <article class="panel-card" aria-label="Size Curve per Store Panel">
                     <div class="table-responsive-wrapper">
